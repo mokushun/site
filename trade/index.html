@@ -149,7 +149,7 @@ dialog input{display:block;width:100%;margin-top:4px;padding:8px;font-size:16px;
   <label>GMO データのURL<input id="ug" autocapitalize="off" autocorrect="off"></label>
   <label>OANDA データのURL<input id="uo" autocapitalize="off" autocorrect="off"></label>
   <label>トークン（共通）<input id="t" type="password" autocomplete="off"></label>
-  <div class="m" style="margin-top:12px">チャートの通貨ペア（OANDA側の4つ）</div><div id="syms"></div>
+  <div class="m" style="margin-top:12px">チャートの通貨ペア（OANDA側の6つ）</div><div id="syms"></div>
   <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
     <button id="no">閉じる</button><button id="ok" class="pri">保存して取得</button>
   </div>
@@ -417,7 +417,7 @@ function render(){
 /* ---- OANDA チャート（値動き・通貨強弱。データはVPSの /public/、認証なし） ---- */
 const PUBURL='https://vps.camelliab1.com/public/';
 const ALL_SYMBOLS=["US100","JP225","US500","USDJPY","EURUSD","EURJPY","USDCHF","AUDCHF","GBPCHF","GBPUSD","AUDUSD","CHFJPY","EURGBP"];
-const DEF_SYMBOLS=["USDJPY","EURUSD","US100","JP225"], NSYM=4;
+const DEF_SYMBOLS=["USDJPY","EURUSD","US100","JP225","US500","EURJPY"], NSYM=6;
 const normSyms=a=>{const s=[...new Set((a||[]).filter(x=>ALL_SYMBOLS.includes(x)))].slice(0,NSYM);
   for(const x of [...DEF_SYMBOLS,...ALL_SYMBOLS]){if(s.length>=NSYM)break;if(!s.includes(x))s.push(x);}return s;};
 const loadSyms=()=>{try{return normSyms(JSON.parse(LS.getItem('fx_syms')));}catch(e){return normSyms(null);}};
